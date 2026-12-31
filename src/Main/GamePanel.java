@@ -1,4 +1,6 @@
 package Main;
+import Entity.Player;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -11,7 +13,7 @@ public class GamePanel extends JPanel implements Runnable{
     int scale = 2;
 
     // Create tile size from these two
-    int tileSize = ORIGINAL_TILE_SIZE * scale;
+    public int tileSize = ORIGINAL_TILE_SIZE * scale;
 
     // Create the max width/height in tiles
     final int maxScreenCol = 24;
@@ -24,11 +26,12 @@ public class GamePanel extends JPanel implements Runnable{
 
     Thread gameThread;  // This is what you can use
     KeyHandler keyH = new KeyHandler();
+    Player player = new Player(this,keyH);
 
     // DEFAULT PLAYER POSITIONS
     int playerX = 100;
     int playerY = 100;
-    int playerSpeed = 8;
+    int playerSpeed = 4;
 
     int FPS = 60;
 
@@ -92,18 +95,7 @@ public class GamePanel extends JPanel implements Runnable{
 
     // This is where you should be making all changes to the player/npc behaviour
     public void update(){
-        if(keyH.upPressed){
-            playerY -= playerSpeed;
-        }
-        else if(keyH.leftPressed){
-            playerX -= playerSpeed;
-        }
-        else if(keyH.downPressed){
-            playerY += playerSpeed;
-        }
-        else if(keyH.rightPressed){
-            playerX += playerSpeed;
-        }
+        player.update();
     }
 
     public void paintComponent(Graphics g){     // MAKE SURE NOT TO USE THE paintComponents() AS IT IS FOR CHILD
@@ -111,8 +103,7 @@ public class GamePanel extends JPanel implements Runnable{
 
         Graphics2D g2 = (Graphics2D)g;
 
-        g2.setColor(Color.white);
-        g2.fillRect(playerX,playerY,tileSize,tileSize);
+        player.draw(g2);
         g2.dispose();
     }
 
